@@ -612,11 +612,6 @@ let boundSessionId: string | null = null
 watch(() => panel.value?.sessionId, (sid, oldSid) => {
   if (oldSid && oldSid !== sid) {
     unregisterTransferRoute(oldSid)
-    // A reconnect bound a fresh session: let its 'connected' event run the
-    // initial load again. probeRan only guards the first-connect probe-vs-event
-    // race; leaving it set would suppress the load after every reconnect (the
-    // panel would stay empty until a manual refresh).
-    probeRan = false
   }
   if (!sid) return
   registerTransferRoute(sid, props.panelId, (status, type) => {
